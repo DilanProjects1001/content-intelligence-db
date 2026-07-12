@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Intelligence Database</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <h1>Content Intelligence Database</h1>
+          <p class="subtitle">
+            Motor de análisis de rendimiento de contenido — Fase 1 en preparación
+          </p>
+        </div>
+      </div>
+      <div class="status" id="estadoDatos">Cargando datos…</div>
+    </header>
+
+    <main class="container">
+      <!-- Resumen del proyecto -->
+      <section class="card intro">
+        <h2>¿Qué es esto?</h2>
+        <p>
+          Una base de datos de inteligencia de contenido: un panel web
+          <strong>autocontenido</strong> (sin dependencias externas) que ingiere
+          las métricas de tus publicaciones y las convierte en decisiones
+          concretas: <em>cuándo publicar, cuánto deben durar los videos y qué
+          hace que un post rinda</em>.
+        </p>
+        <div class="fases">
+          <div class="fase">
+            <span class="tag tag-activa">Fase 1 · Análisis</span>
+            <p>
+              Mejores horas y días, duración óptima, eficiencia por cada 1.000
+              espectadores, score compuesto, top/bottom 25, outliers y
+              correlaciones. Todo con gráficos propios en SVG/Canvas.
+            </p>
+          </div>
+          <div class="fase">
+            <span class="tag tag-futura">Fase 2 · Clasificación con IA</span>
+            <p>
+              Etiquetado de cada post con ~25 variables (tema, hook, edición,
+              narración…) usando un LLM configurable (Gemini/OpenAI) y preguntas
+              cruzadas sobre los resultados.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resumen de datos cargados -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Datos cargados</h2>
+          <label class="btn-file">
+            Cargar otro CSV
+            <input type="file" id="inputCsv" accept=".csv" hidden />
+          </label>
+        </div>
+
+        <div class="kpis" id="kpis">
+          <!-- KPIs inyectados por JS -->
+        </div>
+
+        <div class="tabla-wrap">
+          <h3>Vista previa (primeras 10 filas)</h3>
+          <div class="scroll-x">
+            <table id="tablaPreview">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card proximos">
+        <h2>Próximos pasos</h2>
+        <ul>
+          <li>Motor estadístico (horas/días, duración, eficiencia, score).</li>
+          <li>Visualizaciones SVG/Canvas propias.</li>
+          <li>Detección de outliers y correlaciones/regresiones.</li>
+          <li>Fase 2: clasificación con IA y preguntas cruzadas.</li>
+        </ul>
+        <p class="nota">
+          Esta versión solo prepara el terreno: carga y valida el dataset. Los
+          análisis llegan en las siguientes iteraciones.
+        </p>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <span>Content Intelligence Database · proyecto autocontenido</span>
+    </footer>
+
+    <!-- Datos embebidos (permite abrir el HTML sin servidor) -->
+    <script src="data/posts_data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
