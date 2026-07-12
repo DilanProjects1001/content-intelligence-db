@@ -143,6 +143,7 @@
         <p class="hint">
           Puntaje 0–100 combinando views (40%), revenue (30%), engagement (20%)
           y tiempo de visualización (10%), todo normalizado.
+          <strong>Haz clic en un post</strong> para etiquetarlo (Fase 2).
         </p>
         <div class="dos-col">
           <div>
@@ -184,15 +185,64 @@
           <canvas id="chartScatter" class="canvas-chart"></canvas>
         </div>
       </section>
+
+      <!-- Fase 2: Preguntas cruzadas -->
+      <section class="card" id="secCross">
+        <div class="card-head">
+          <h2>Preguntas cruzadas (Fase 2)</h2>
+          <button class="btn-file" id="btnClasificarTodo" type="button">
+            Reclasificar todo (mock)
+          </button>
+        </div>
+        <p class="hint">
+          Cruzan las <strong>etiquetas</strong> de cada post con sus métricas
+          (views, revenue, engagement, clics). Etiqueta posts desde el ranking o
+          usa la clasificación automática.
+        </p>
+        <p class="hint" id="crossBanner"></p>
+        <div class="cross-grid" id="crossQueries"></div>
+      </section>
     </main>
 
     <footer class="pie">
       <span>Content Intelligence Database · proyecto autocontenido</span>
     </footer>
 
+    <!-- Modal de etiquetado (Fase 2) -->
+    <div class="modal-overlay" id="modalTag" hidden>
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitulo">Etiquetar post</h2>
+            <p class="modal-sub" id="modalSub"></p>
+          </div>
+          <button class="modal-x" id="btnCerrar" type="button" aria-label="Cerrar">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="tag-form" id="tagForm"></div>
+        </div>
+        <div class="modal-foot">
+          <span class="modal-estado" id="modalEstado"></span>
+          <div class="modal-botones">
+            <button class="btn-sec" id="btnIA" type="button">
+              Clasificar con IA
+            </button>
+            <button class="btn-file" id="btnGuardar" type="button">
+              Guardar etiquetas
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Datos embebidos (permite abrir el HTML sin servidor) -->
     <script src="data/posts_data.js"></script>
     <script src="analysis.js"></script>
+    <script src="data/classification_vars.js"></script>
+    <script src="llm.js"></script>
     <script src="script.js"></script>
+    <script src="phase2.js"></script>
   </body>
 </html>

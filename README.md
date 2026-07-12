@@ -10,12 +10,16 @@ rendimiento de tus publicaciones y convertir métricas en decisiones concretas.
   (ingresos, engagement, shares, comentarios), score compuesto, top/bottom 25,
   detección de outliers (método IQR) y correlaciones/regresiones — todo con
   gráficos propios en Canvas (barras y dispersión), sin librerías.
-- **Fase 2 · Clasificación con IA** (futura): etiqueta cada post con ~25
-  variables (tema, hook, edición, narración…) usando un LLM configurable
-  (Gemini/OpenAI) y permite hacer preguntas cruzadas sobre los resultados.
+- **Fase 2 · Clasificación con IA** (✅ funcional): etiqueta cada post con 30
+  variables (tema, hook, edición, narración, dron, fauna, música, CTA…). Haz
+  clic en un post del ranking para abrir el panel de etiquetado; el botón
+  **«Clasificar con IA»** usa un LLM configurable (Gemini u OpenAI) o, si no hay
+  clave, genera etiquetas de ejemplo (mock). Incluye 7 **preguntas cruzadas**
+  que relacionan las etiquetas con las métricas (con gráficos).
 
-> Estado actual: Fase 1 completa. La app carga el dataset y muestra los análisis
-> estadísticos con gráficos. La Fase 2 (IA) llega en próximas iteraciones.
+> Estado actual: Fases 1 y 2 completas. La app carga el dataset, muestra los
+> análisis estadísticos con gráficos, permite etiquetar posts (manual o con IA)
+> y responde preguntas cruzadas. Todo funciona abriendo el HTML, sin servidor.
 
 ## Cómo se abre
 
@@ -43,10 +47,13 @@ index.html          Interfaz principal
 style.css           Estilos (panel oscuro, alto contraste)
 script.js           Carga/validación del CSV, render de análisis y gráficos Canvas
 analysis.js         Motor de análisis estadístico (funciones puras, Fase 1)
+llm.js              Clasificación con IA (Gemini/OpenAI) o mock (Fase 2)
+phase2.js           Panel de etiquetado + preguntas cruzadas (Fase 2)
 data/
-  posts.csv         Dataset sintético
-  posts_data.js     Mismo CSV embebido (carga sin servidor)
-  generate_csv.js   Generador del dataset
+  posts.csv             Dataset sintético
+  posts_data.js         Mismo CSV embebido (carga sin servidor)
+  generate_csv.js       Generador del dataset
+  classification_vars.js  30 variables de clasificación (Fase 2)
 tests/
   check.js          Autotest sin navegador (node check.js -> exit 0)
   selftest.md       Qué se prueba
@@ -62,7 +69,17 @@ node tests/check.js
 Valida la estructura de archivos y la integridad del CSV. Sale con código 0 si
 todo está correcto.
 
-## Configuración (Fase 2)
+## Configuración de la IA (Fase 2)
 
-Copia `.env.example` a `.env` y coloca tu clave del LLM que uses. No es necesario
-para la Fase 1.
+Sin configurar nada, la Fase 2 funciona en **modo mock** (etiquetas simuladas y
+estables). Para usar IA real:
+
+- **En navegador (file://)**: el HTML no puede leer variables de entorno del
+  sistema, así que define antes de usar la app (p. ej. en la consola del
+  navegador o en un pequeño `config.js` propio):
+  ```js
+  window.LLM_API_KEY = 'tu_clave';
+  window.LLM_PROVIDER = 'gemini'; // u 'openai'
+  ```
+- Consulta `.env.example` para los nombres de las variables
+  (`LLM_API_KEY`, `LLM_PROVIDER`, `LLM_MODEL`).

@@ -53,8 +53,33 @@ pueblan (tablas, listas top/bottom de 25, 42 outliers, 3 correlaciones) y los 3
 gráficos Canvas dibujan (barras por hora, barras por día, dispersión con recta).
 Evidencia visual: `ui_shots/iter_2.png` (página completa).
 
+## Clasificación con IA (Fase 2) — verificación
+
+Autotest (`node tests/check.js`, 28 comprobaciones, exit 0) valida:
+
+- Existen `llm.js`, `phase2.js` y `data/classification_vars.js`.
+- `classification_vars.js` define entre 25 y 30 variables (30), todas con `id`,
+  `label` y `type` válido (`select`/`boolean`); los `select` traen `options`.
+- `llm.js` define `clasifyWithLLM` y contempla `LLM_API_KEY`.
+- `.env.example` incluye `LLM_API_KEY` y `LLM_PROVIDER`.
+
+Verificación en navegador (Edge headless, sin errores JS):
+
+- Al cargar, los 560 posts reciben etiquetas mock (deterministas) para poblar
+  las preguntas cruzadas.
+- La sección «Preguntas cruzadas» genera 7 bloques, cada uno con su gráfico de
+  barras (Canvas) y una conclusión con números reales.
+- Al hacer clic en un post del ranking (o vía `window.Phase2.abrirModal`) se abre
+  el panel de etiquetado con los 30 controles prellenados; botones «Clasificar
+  con IA» y «Guardar etiquetas» presentes.
+- Sin clave de API, «Clasificar con IA» degrada a mock; con clave, `llm.js` llama
+  a Gemini u OpenAI (según `LLM_PROVIDER`) pidiendo JSON.
+
+Evidencia visual: `ui_shots/iter_3.png` (página completa) y
+`ui_shots/iter_3_modal.png` (panel de etiquetado).
+
 ## Estado
 
 - Fase 0 (preparar terreno): **completada**.
 - Fase 1 (análisis estadístico + gráficos): **completada**.
-- Fase 2 (clasificación con IA): pendiente.
+- Fase 2 (clasificación con IA + preguntas cruzadas): **completada**.

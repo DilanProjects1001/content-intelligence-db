@@ -26,16 +26,55 @@ const requeridos = [
   "index.html",
   "style.css",
   "script.js",
+  "analysis.js",
+  "llm.js",
+  "phase2.js",
   "README.md",
   ".env.example",
   ".gitignore",
   "data/posts.csv",
   "data/posts_data.js",
   "data/generate_csv.js",
+  "data/classification_vars.js",
 ];
 for (const f of requeridos) {
   check(f + " existe", fs.existsSync(path.join(raiz, f)));
 }
+
+console.log("\n== Fase 2 (clasificación con IA) ==");
+// Cargar classification_vars.js en un sandbox mínimo (usa window).
+const win = {};
+try {
+  const src = fs.readFileSync(path.join(raiz, "data/classification_vars.js"), "utf8");
+  new Function("window", src)(win);
+} catch (e) {
+  /* se reporta abajo */
+}
+const cvars = win.CLASSIFICATION_VARS || [];
+check("classification_vars define 25-30 variables (" + cvars.length + ")", cvars.length >= 25 && cvars.length <= 30);
+check(
+  "cada variable tiene id, label y type válido",
+  cvars.length > 0 &&
+    cvars.every(
+      (v) => v.id && v.label && (v.type === "select" || v.type === "boolean")
+    )
+);
+check(
+  "las variables select tienen options",
+  cvars
+    .filter((v) => v.type === "select")
+    .every((v) => Array.isArray(v.options) && v.options.length > 0)
+);
+
+const llmSrc = fs.existsSync(path.join(raiz, "llm.js"))
+  ? fs.readFileSync(path.join(raiz, "llm.js"), "utf8")
+  : "";
+check("llm.js define clasifyWithLLM", /clasifyWithLLM/.test(llmSrc));
+check("llm.js contempla LLM_API_KEY", /LLM_API_KEY/.test(llmSrc));
+
+const envSrc = fs.readFileSync(path.join(raiz, ".env.example"), "utf8");
+check(".env.example incluye LLM_API_KEY", /LLM_API_KEY/.test(envSrc));
+check(".env.example incluye LLM_PROVIDER", /LLM_PROVIDER/.test(envSrc));
 
 console.log("\n== Integridad del CSV ==");
 const COLUMNAS = [
