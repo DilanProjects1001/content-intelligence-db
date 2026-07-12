@@ -3,6 +3,8 @@
 Panel web **autocontenido** (sin dependencias externas ni CDNs) para analizar el
 rendimiento de tus publicaciones y convertir métricas en decisiones concretas.
 
+**🌐 Demo en vivo:** https://agc-content-intelligence.pages.dev
+
 ## ¿Qué hace?
 
 - **Fase 1 · Análisis** (✅ funcional): mejores horas y días para publicar,

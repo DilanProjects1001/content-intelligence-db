@@ -9,3 +9,7 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# Artefactos de despliegue (Cloudflare / wrangler)
+_dist/
+.wrangler/
