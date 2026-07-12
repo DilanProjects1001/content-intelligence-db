@@ -1,0 +1,11 @@
+# Secretos
+.env
+
+# Perfil aislado del navegador para capturas
+_edge_profile/
+
+# Dependencias / temporales
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
