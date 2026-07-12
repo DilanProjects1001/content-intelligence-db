@@ -34,7 +34,27 @@ Sale con código **0** si todo está correcto, **1** si algo falla.
   resumen del proyecto (Fase 1 / Fase 2), los KPIs del dataset (nº de posts,
   views totales, revenue total, rango de fechas) y la vista previa de la tabla.
 
+## Motor de análisis (Fase 1) — verificación manual
+
+Se validó `analysis.js` con un arnés Node (sandbox con `window`) sobre los 560
+posts, confirmando:
+
+- Los 6 rangos de duración suman exactamente el total de posts (560).
+- Top 5 horas y top 3 días con conteo y promedios coherentes.
+- Eficiencia por 1.000 viewers (revenue, engagement, comentarios, compartidos).
+- Score compuesto siempre en el rango [0, 1] (se muestra ×100 en la UI).
+- Detección de outliers por IQR (42 detectados en el dataset sintético).
+- Correlaciones de Pearson y regresión y = a·x + b para los 3 pares:
+  views-revenue (r≈0.996), views-engagement (r≈0.990),
+  duración-tiempo medio de vista (r≈0.994).
+
+Render verificado abriendo `index.html` en Edge headless: todas las secciones se
+pueblan (tablas, listas top/bottom de 25, 42 outliers, 3 correlaciones) y los 3
+gráficos Canvas dibujan (barras por hora, barras por día, dispersión con recta).
+Evidencia visual: `ui_shots/iter_2.png` (página completa).
+
 ## Estado
 
-- Fase 0 (preparar terreno): **completada** — carga y validación del dataset.
-- Fase 1 (análisis) y Fase 2 (IA): pendientes.
+- Fase 0 (preparar terreno): **completada**.
+- Fase 1 (análisis estadístico + gráficos): **completada**.
+- Fase 2 (clasificación con IA): pendiente.

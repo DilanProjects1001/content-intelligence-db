@@ -76,18 +76,113 @@
         </div>
       </section>
 
-      <section class="card proximos">
-        <h2>Próximos pasos</h2>
-        <ul>
-          <li>Motor estadístico (horas/días, duración, eficiencia, score).</li>
-          <li>Visualizaciones SVG/Canvas propias.</li>
-          <li>Detección de outliers y correlaciones/regresiones.</li>
-          <li>Fase 2: clasificación con IA y preguntas cruzadas.</li>
-        </ul>
-        <p class="nota">
-          Esta versión solo prepara el terreno: carga y valida el dataset. Los
-          análisis llegan en las siguientes iteraciones.
+      <!-- Estadísticas de publicación -->
+      <section class="card" id="secPublicacion">
+        <h2>Estadísticas de publicación</h2>
+        <p class="hint">
+          Mejores momentos para publicar, ordenados por <strong>views
+          promedio</strong>.
         </p>
+        <div class="dos-col">
+          <div>
+            <h3>Top 5 horas</h3>
+            <div class="scroll-x">
+              <table class="tabla" id="tablaTopHoras">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Top 3 días</h3>
+            <div class="scroll-x">
+              <table class="tabla" id="tablaTopDias">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="grafico">
+          <h3>Views promedio por hora del día</h3>
+          <canvas id="chartHoras" class="canvas-chart"></canvas>
+        </div>
+        <div class="grafico">
+          <h3>Revenue promedio por día de la semana</h3>
+          <canvas id="chartDias" class="canvas-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- Rendimiento por duración -->
+      <section class="card" id="secDuracion">
+        <h2>Rendimiento por duración</h2>
+        <p class="hint">
+          Cómo rinde el contenido según cuánto dura el video.
+        </p>
+        <div class="scroll-x">
+          <table class="tabla" id="tablaDuracion">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Eficiencia por cada mil viewers -->
+      <section class="card" id="secEficiencia">
+        <h2>Eficiencia por cada mil viewers</h2>
+        <p class="hint">
+          Cuánto genera el contenido por cada 1.000 espectadores (engagement =
+          reacciones + comentarios + compartidos).
+        </p>
+        <div class="kpis" id="kpisEficiencia"></div>
+      </section>
+
+      <!-- Score compuesto -->
+      <section class="card" id="secScore">
+        <h2>Score compuesto de rendimiento</h2>
+        <p class="hint">
+          Puntaje 0–100 combinando views (40%), revenue (30%), engagement (20%)
+          y tiempo de visualización (10%), todo normalizado.
+        </p>
+        <div class="dos-col">
+          <div>
+            <h3>Top 25 (mejores)</h3>
+            <div class="lista-scroll" id="listaTop"></div>
+          </div>
+          <div>
+            <h3>Bottom 25 (peores)</h3>
+            <div class="lista-scroll" id="listaBottom"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Outliers -->
+      <section class="card" id="secOutliers">
+        <h2>Outliers (valores atípicos)</h2>
+        <p class="hint">
+          Posts fuera del rango normal según el método IQR (Q1−1.5·IQR /
+          Q3+1.5·IQR) en views, revenue y engagement.
+        </p>
+        <div class="lista-scroll" id="listaOutliers"></div>
+      </section>
+
+      <!-- Correlaciones -->
+      <section class="card" id="secCorrelaciones">
+        <h2>Correlaciones y regresión</h2>
+        <p class="hint">
+          Coeficiente de Pearson (−1 a 1) y recta de regresión y = a·x + b para
+          cada par de variables.
+        </p>
+        <div class="scroll-x">
+          <table class="tabla" id="tablaCorrelaciones">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="grafico">
+          <h3>Dispersión: views vs revenue (con recta de regresión)</h3>
+          <canvas id="chartScatter" class="canvas-chart"></canvas>
+        </div>
       </section>
     </main>
 
@@ -97,6 +192,7 @@
 
     <!-- Datos embebidos (permite abrir el HTML sin servidor) -->
     <script src="data/posts_data.js"></script>
+    <script src="analysis.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

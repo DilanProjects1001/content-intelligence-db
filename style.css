@@ -265,6 +265,128 @@ tbody tr:nth-child(even) {
   margin: 0;
 }
 
+/* ---- Análisis (Fase 1) ---- */
+.hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: -2px 0 16px;
+}
+.card h3 {
+  font-size: 1rem;
+  color: var(--accent);
+  margin: 18px 0 10px;
+}
+.dos-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.dos-col h3 {
+  margin-top: 0;
+}
+
+.tabla {
+  min-width: 0;
+}
+.tabla th,
+.tabla td {
+  white-space: nowrap;
+}
+.rank {
+  color: var(--accent-2);
+  font-weight: 800;
+}
+
+/* Gráficos canvas */
+.grafico {
+  margin-top: 20px;
+}
+.canvas-chart {
+  width: 100%;
+  height: 260px;
+  display: block;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Listas con scroll (score, outliers) */
+.lista-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-2);
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.item:last-child {
+  border-bottom: none;
+}
+.item .nombre {
+  color: var(--text);
+  font-weight: 600;
+}
+.item .sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.item .puntaje {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.barra-score {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  margin-top: 4px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-left: 6px;
+}
+.badge-alto {
+  background: rgba(46, 199, 166, 0.18);
+  color: var(--accent-2);
+  border: 1px solid rgba(46, 199, 166, 0.5);
+}
+.badge-bajo {
+  background: rgba(245, 166, 35, 0.16);
+  color: var(--warn);
+  border: 1px solid rgba(245, 166, 35, 0.5);
+}
+.vacio {
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+.eq {
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: var(--accent-2);
+}
+.r-fuerte {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+.r-media {
+  color: var(--accent);
+  font-weight: 700;
+}
+.r-debil {
+  color: var(--muted);
+}
+
 /* ---- Pie ---- */
 .pie {
   text-align: center;
