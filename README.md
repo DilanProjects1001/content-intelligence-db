@@ -1,65 +1,70 @@
 # Content Intelligence Database
 
-Panel web **autocontenido** (sin dependencias externas ni CDNs) para analizar el
-rendimiento de tus publicaciones y convertir métricas en decisiones concretas.
+A **self-contained** web dashboard (no external dependencies, no CDNs) that turns
+the performance metrics of your social posts into concrete decisions: *when to
+publish, how long videos should be, and what makes a post perform*.
 
-**🌐 Demo en vivo:** https://agc-content-intelligence.pages.dev
+**🌐 Live demo:** https://agc-content-intelligence.pages.dev
 
-## ¿Qué hace?
+## Screenshots
 
-- **Fase 1 · Análisis** (✅ funcional): mejores horas y días para publicar,
-  duración óptima de los videos, eficiencia por cada 1.000 espectadores
-  (ingresos, engagement, shares, comentarios), score compuesto, top/bottom 25,
-  detección de outliers (método IQR) y correlaciones/regresiones — todo con
-  gráficos propios en Canvas (barras y dispersión), sin librerías.
-- **Fase 2 · Clasificación con IA** (✅ funcional): etiqueta cada post con 30
-  variables (tema, hook, edición, narración, dron, fauna, música, CTA…). Haz
-  clic en un post del ranking para abrir el panel de etiquetado; el botón
-  **«Clasificar con IA»** usa un LLM configurable (Gemini u OpenAI) o, si no hay
-  clave, genera etiquetas de ejemplo (mock). Incluye 7 **preguntas cruzadas**
-  que relacionan las etiquetas con las métricas (con gráficos).
+![Content Intelligence Database dashboard](screenshot.png)
 
-> Estado actual: Fases 1 y 2 completas. La app carga el dataset, muestra los
-> análisis estadísticos con gráficos, permite etiquetar posts (manual o con IA)
-> y responde preguntas cruzadas. Todo funciona abriendo el HTML, sin servidor.
+*AI labeling panel (Phase 2):*
 
-## Cómo se abre
+![AI labeling panel](screenshot-modal.png)
 
-1. Abre `index.html` con doble clic (funciona sin servidor: los datos vienen
-   embebidos en `data/posts_data.js`).
-2. Verás el resumen del dataset y, debajo, todas las secciones de análisis:
-   estadísticas de publicación (con gráficos), rendimiento por duración,
-   eficiencia por 1.000 viewers, score compuesto (top/bottom 25), outliers y
-   correlaciones (con gráfico de dispersión y recta de regresión).
-3. Puedes cargar tu propio CSV con el botón **«Cargar otro CSV»**: los análisis
-   se recalculan automáticamente.
+## What it does
 
-## Datos
+- **Phase 1 · Analytics** (done): best hours and days to publish, optimal video
+  duration, efficiency per 1,000 viewers (revenue, engagement, shares,
+  comments), a composite performance score, top/bottom 25, outlier detection
+  (IQR method) and correlations/regressions — all rendered with custom Canvas
+  charts (bars and scatter), no libraries.
+- **Phase 2 · AI classification** (done): tags every post with 30 variables
+  (topic, hook, editing, narration, drone, wildlife, music, CTA…). Click a post
+  in the ranking to open the labeling panel; the **"Classify with AI"** button
+  uses a configurable LLM (Gemini or OpenAI) or, if no key is set, generates
+  sample tags (mock). Includes 7 **cross-questions** relating tags to metrics
+  (with charts).
 
-- `data/posts.csv` — dataset sintético realista (560 posts) con las columnas:
+## How to open
+
+1. Open `index.html` by double-clicking it (works without a server: the data is
+   embedded in `data/posts_data.js`).
+2. You will see the dataset summary and, below it, every analysis section:
+   publishing statistics (with charts), performance by duration, efficiency per
+   1,000 viewers, composite score (top/bottom 25), outliers and correlations
+   (with a scatter plot and regression line), plus the Phase 2 cross-questions.
+3. Load your own CSV with the **"Cargar otro CSV"** button: the analyses
+   recompute automatically.
+
+## Data
+
+- `data/posts.csv` — realistic synthetic dataset (560 posts) with columns:
   `id, publish_date, publish_time, duration_seconds, views, reach, 3s_views,`
   `1min_views, watch_time, avg_watch_time, revenue, comments, shares,`
   `reactions, clicks, saves, follows`.
-- Regenerar: `node data/generate_csv.js 560` (determinista, reproducible).
+- Regenerate: `node data/generate_csv.js 560` (deterministic, reproducible).
 
-## Estructura
+## Project structure
 
 ```
-index.html          Interfaz principal
-style.css           Estilos (panel oscuro, alto contraste)
-script.js           Carga/validación del CSV, render de análisis y gráficos Canvas
-analysis.js         Motor de análisis estadístico (funciones puras, Fase 1)
-llm.js              Clasificación con IA (Gemini/OpenAI) o mock (Fase 2)
-phase2.js           Panel de etiquetado + preguntas cruzadas (Fase 2)
+index.html          Main interface
+style.css           Styles (dark, high-contrast panel)
+script.js           CSV loading/validation, analysis rendering and Canvas charts
+analysis.js         Statistical analysis engine (pure functions, Phase 1)
+llm.js              AI classification (Gemini/OpenAI) or mock (Phase 2)
+phase2.js           Labeling panel + cross-questions (Phase 2)
 data/
-  posts.csv             Dataset sintético
-  posts_data.js         Mismo CSV embebido (carga sin servidor)
-  generate_csv.js       Generador del dataset
-  classification_vars.js  30 variables de clasificación (Fase 2)
+  posts.csv               Synthetic dataset
+  posts_data.js           Same CSV embedded (loads without a server)
+  generate_csv.js         Dataset generator
+  classification_vars.js  30 classification variables (Phase 2)
 tests/
-  check.js          Autotest sin navegador (node check.js -> exit 0)
-  selftest.md       Qué se prueba
-ui_shots/           Capturas de la interfaz (evidencia visual)
+  check.js          Headless autotest (node check.js -> exit 0)
+  selftest.md        What is tested
+ui_shots/           Interface screenshots (visual evidence)
 ```
 
 ## Autotest
@@ -68,20 +73,80 @@ ui_shots/           Capturas de la interfaz (evidencia visual)
 node tests/check.js
 ```
 
-Valida la estructura de archivos y la integridad del CSV. Sale con código 0 si
-todo está correcto.
+Validates the file structure, the CSV integrity and the Phase 2 assets. Exits
+with code 0 when everything is correct (28 checks).
 
-## Configuración de la IA (Fase 2)
+## AI configuration (Phase 2)
 
-Sin configurar nada, la Fase 2 funciona en **modo mock** (etiquetas simuladas y
-estables). Para usar IA real:
+Out of the box, Phase 2 runs in **mock mode** (stable, simulated tags). To use a
+real LLM:
 
-- **En navegador (file://)**: el HTML no puede leer variables de entorno del
-  sistema, así que define antes de usar la app (p. ej. en la consola del
-  navegador o en un pequeño `config.js` propio):
+- **In the browser (file://)**: the HTML cannot read system environment
+  variables, so define them before using the app (e.g. in the browser console
+  or a small `config.js` of your own):
   ```js
-  window.LLM_API_KEY = 'tu_clave';
-  window.LLM_PROVIDER = 'gemini'; // u 'openai'
+  window.LLM_API_KEY = 'your_key';
+  window.LLM_PROVIDER = 'gemini'; // or 'openai'
   ```
-- Consulta `.env.example` para los nombres de las variables
-  (`LLM_API_KEY`, `LLM_PROVIDER`, `LLM_MODEL`).
+- See `.env.example` for the variable names (`LLM_API_KEY`, `LLM_PROVIDER`,
+  `LLM_MODEL`). The prompt sent to the model lists all variables and requests a
+  JSON-only response.
+
+## Statistical Methodology
+
+Every analysis is deliberately simple, transparent and robust. This section
+explains why each one is statistically sound.
+
+- **Best hours / days.** Posts are grouped by publish hour (0–23) and weekday,
+  and each group's **mean** views and revenue are computed together with the
+  **sample size `n`** of the group. Rankings use the group mean, and `n` is
+  always displayed so small, noisy groups can be judged with caution. Comparing
+  group means is the standard way to surface a time-of-day/day-of-week effect.
+
+- **Duration buckets.** Continuous duration is discretized into meaningful bins
+  (0–15, 15–30, 30–60, 60–120, 120–240, 240+ seconds). Binning reduces variance
+  and makes non-linear patterns (e.g. a sweet spot around 30–60 s) visible; each
+  bucket reports its count and mean views, average watch time and revenue.
+
+- **Efficiency per 1,000 viewers (exposure normalization).** Absolute counts are
+  misleading because larger posts trivially get more of everything. We normalize
+  by audience size — dividing each metric by total views and multiplying by
+  1,000 — turning absolute counts into **rate metrics** (revenue, engagement,
+  comments and shares per 1,000 viewers). This makes posts of very different
+  reach directly comparable. `reach` (unique accounts) is available as an
+  alternative exposure denominator for rate-style comparisons.
+
+- **Composite score.** Views, revenue, engagement and watch time live on wildly
+  different scales, so they cannot be averaged directly. Each metric is
+  **min-max normalized** to `[0, 1]`, then combined as a weighted average
+  (0.4·views + 0.3·revenue + 0.2·engagement + 0.1·watch time). Normalization
+  guarantees every dimension contributes on a common scale; the weights encode
+  the business priority (reach first, monetization second).
+
+- **Outlier detection (IQR / Tukey's fences).** Outliers are flagged with the
+  **interquartile range** method: a value is atypical if it lies above
+  `Q3 + 1.5·IQR` or below `Q1 − 1.5·IQR`. Unlike mean ± k·σ, the IQR is
+  **distribution-free and robust**: it does not assume normality and the fences
+  are barely affected by the very extreme values being detected — ideal for the
+  heavy-tailed, right-skewed distributions typical of social metrics (a few
+  viral posts). Applied independently to views, revenue and engagement.
+
+- **Correlation & regression.** For each pair (views–revenue, views–engagement,
+  duration–avg. watch time) we compute the **Pearson correlation coefficient
+  `r`** (−1 to 1, strength and direction of the linear relationship) and fit a
+  line `y = a·x + b` by **ordinary least squares** (minimizing squared
+  residuals, the standard unbiased linear fit). `r` and the fitted line are shown
+  together with the scatter plot so the relationship can be judged visually.
+  Note: correlation quantifies association, **not causation**.
+
+- **Cross-questions (Phase 2).** Each question groups posts by a tag value and
+  compares group means of a metric (e.g. engagement for narration Yes vs No),
+  reporting the per-group `n` and the percentage difference. This is a
+  descriptive group-mean comparison; with the current mock tags the differences
+  are illustrative, and they become meaningful once real AI (or manual) labels
+  are applied.
+
+---
+
+*AGC project — autonomously built and published. Source:
+https://github.com/DilanProjects1001/content-intelligence-db*
